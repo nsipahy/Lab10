@@ -23,18 +23,18 @@ if ($baseDir === false) {
 // Seed sample folders and files if library is empty
 $existingEntries = @scandir($baseDir);
 if ($existingEntries !== false && count(array_diff($existingEntries, ['.', '..'])) === 0) {
-    @mkdir($baseDir . '/Runbooks', 0750, true);
-    @mkdir($baseDir . '/Policies', 0750, true);
+    @mkdir($baseDir . '/IT', 0750, true);
+    @mkdir($baseDir . '/HR', 0750, true);
     @file_put_contents(
-        $baseDir . '/Runbooks/Incident_Escalation.txt',
+        $baseDir . '/IT/Incident_Escalation.txt',
         "Aetheris Systems - Incident Escalation Runbook\n1. Verify node health\n2. Collect system logs\n3. Escalate to on-call engineer\n"
     );
     @file_put_contents(
-        $baseDir . '/Runbooks/Proxmox_Failover.txt',
+        $baseDir . '/IT/Proxmox_Failover.txt',
         "Proxmox Cluster Failover Notes\n- Check quorum status\n- Migrate affected VMs cleanly\n"
     );
     @file_put_contents(
-        $baseDir . '/Policies/Access_Control_Policy.txt',
+        $baseDir . '/HR/Access_Control_Policy.txt',
         "Aetheris Internal Access Control Policy\nAuthorized account: james.bond@aetheris.com\n"
     );
 }

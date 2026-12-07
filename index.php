@@ -6,10 +6,10 @@ session_start([
     'cookie_samesite' => 'Lax',
 ]);
 
-if (!isset($_SESSION['users']) || !is_array($_SESSION['users'])) {
-    $_SESSION['users'] = [
-        'james.bond@aetheris.com' => 'password123'
-    ];
+$allowedUser = 'james.bond@aetheris.com';
+
+if (!isset($_SESSION['password'])) {
+    $_SESSION['password'] = 'password123';
 }
 
 // If already logged in, send straight to /dashboard/
@@ -39,8 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $confirmPassword = (string)($_POST['confirm_password'] ?? '');
         $resetUsernamePrefill = $targetUser;
 
-        if ($targetUser === '') {
-            $resetStatus = 'Please enter the username (email) to reset.';
+        if ($targetUser !== $allowedUser) {
+            $resetStatus = "Only {$allowedUser} can have its password reset.";
             $resetIsError = true;
             $showResetForm = true;
         } elseif ($newPassword === '') {
@@ -52,8 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $resetIsError = true;
             $showResetForm = true;
         } else {
-            $_SESSION['users'][$targetUser] = $newPassword;
-            $resetStatus = "Password updated for {$targetUser}. You can now sign in with it.";
+            $_SESSION['password'] = $newPassword;
+            $resetStatus = "Password updated for {$allowedUser}. You can now sign in with it.";
             $resetIsError = false;
             $showResetForm = false;
             $resetUsernamePrefill = '';
@@ -62,19 +62,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email = strtolower(trim((string)($_POST['email'] ?? '')));
         $password = (string)($_POST['password'] ?? '');
 
-        if (isset($_SESSION['users'][$email]) && $password === $_SESSION['users'][$email]) {
+        if ($email === $allowedUser && $password === $_SESSION['password']) {
             session_regenerate_id(true);
-            $_SESSION['authenticated_user'] = $email;
+            $_SESSION['authenticated_user'] = $allowedUser;
             header('Location: /dashboard/');
             exit;
         }
 
         $loginError = 'Invalid username or password.';
     } elseif ($action === 'logout') {
-        $savedUsers = $_SESSION['users'];
+        $savedPassword = $_SESSION['password'];
         $_SESSION = [];
         session_regenerate_id(true);
-        $_SESSION['users'] = $savedUsers;
+        $_SESSION['password'] = $savedPassword;
         header('Location: /login/');
         exit;
     }
@@ -155,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </form>
         </div>
       <?php else: ?>
-        <!-- RESET PASSWORD FORM WITH EMPTY USERNAME FIELD -->
+        <!-- RESET PASSWORD FORM (JAMES.BOND@AETHERIS.COM ONLY) -->
         <form method="POST" action="/login/" class="space-y-4">
           <input type="hidden" name="action" value="reset_password" />
           <div>

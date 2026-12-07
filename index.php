@@ -22,15 +22,17 @@ $loginError = '';
 $resetStatus = '';
 $resetIsError = false;
 $showResetForm = false;
-$resetUsernamePrefill = 'james.bond@aetheris.com';
+$resetUsernamePrefill = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
 
     if ($action === 'open_reset') {
         $showResetForm = true;
+        $resetUsernamePrefill = '';
     } elseif ($action === 'cancel_reset') {
         $showResetForm = false;
+        $resetUsernamePrefill = '';
     } elseif ($action === 'reset_password') {
         $targetUser = strtolower(trim((string)($_POST['reset_username'] ?? '')));
         $newPassword = (string)($_POST['new_password'] ?? '');
@@ -54,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $resetStatus = "Password updated for {$targetUser}. You can now sign in with it.";
             $resetIsError = false;
             $showResetForm = false;
+            $resetUsernamePrefill = '';
         }
     } elseif ($action === 'login') {
         $email = strtolower(trim((string)($_POST['email'] ?? '')));
@@ -143,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-          <span>Demo: <code class="text-slate-700 font-mono">employee@aetheris.com</code></span>
+          <span>Example: <code class="text-slate-700 font-mono">employee@aetheris.com</code></span>
           <form method="POST" action="/login/" class="inline">
             <input type="hidden" name="action" value="open_reset" />
             <button type="submit" class="font-semibold text-indigo-600 hover:text-indigo-700">
@@ -152,12 +155,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </form>
         </div>
       <?php else: ?>
-        <!-- RESET PASSWORD FORM -->
+        <!-- RESET PASSWORD FORM WITH EMPTY USERNAME FIELD -->
         <form method="POST" action="/login/" class="space-y-4">
           <input type="hidden" name="action" value="reset_password" />
           <div>
             <label for="reset_username" class="block text-sm font-medium text-slate-700 mb-1">Username to Reset</label>
-            <input id="reset_username" name="reset_username" type="email" required
+            <input id="reset_username" name="reset_username" type="email" required autocomplete="off"
               value="<?= htmlspecialchars($resetUsernamePrefill, ENT_QUOTES, 'UTF-8') ?>"
               placeholder="employee@aetheris.com"
               class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />

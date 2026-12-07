@@ -6,7 +6,7 @@ session_start([
     'cookie_samesite' => 'Lax',
 ]);
 
-$validEmail = 'employee@company.com';
+$validEmail = 'james.bond@aetheris.com';
 
 if (!isset($_SESSION['stored_password'])) {
     $_SESSION['stored_password'] = 'password123';
@@ -152,7 +152,7 @@ $ptoLog = is_array($_SESSION['pto_log']) ? $_SESSION['pto_log'] : [];
           <input type="hidden" name="action" value="login" />
           <div>
             <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Corporate Email</label>
-            <input id="email" name="email" type="email" required autocomplete="username" placeholder="employee@company.com"
+            <input id="email" name="email" type="email" required autocomplete="username" placeholder="employee@aetheris.com"
               class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
           </div>
 
@@ -168,7 +168,7 @@ $ptoLog = is_array($_SESSION['pto_log']) ? $_SESSION['pto_log'] : [];
         </form>
 
         <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-          <span>User: <code class="text-slate-700 font-mono">employee@company.com</code></span>
+          <span>User: <code class="text-slate-700 font-mono">employee@aetheris.com</code></span>
           <form method="POST" action="/login/" class="inline">
             <input type="hidden" name="action" value="open_reset" />
             <button type="submit" class="font-semibold text-indigo-600 hover:text-indigo-700">

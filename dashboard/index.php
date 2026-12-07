@@ -11,7 +11,7 @@ if (!isset($_SESSION['authenticated_user'])) {
     exit;
 }
 
-$baseDir = realpath(__DIR__ . '/library');
+$baseDir = realpath('/var/lib/aetheris/library');
 if ($baseDir === false) {
     $baseDir = __DIR__ . '/library';
     if (!is_dir($baseDir)) {
